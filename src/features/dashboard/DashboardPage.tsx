@@ -344,13 +344,11 @@ export default function DashboardPage() {
                       comparar repeticiones.
                     </p>
                   )}
-                  {overview.data.ultimo_analisis.resultado.semanas_hasta_meta !== null && (
-                    <>
-                      {' '}
-                      Tiempo estimado:{' '}
-                      {number(overview.data.ultimo_analisis.resultado.semanas_hasta_meta, 1)}{' '}
-                      semanas.
-                    </>
+                  {overview.data.ultimo_analisis.resultado.siguiente_carga_kg != null && (
+                    <p className="chart-summary">
+                      Estimación semanal:{' '}
+                      {number(overview.data.ultimo_analisis.resultado.siguiente_carga_kg, 1)} kg.
+                    </p>
                   )}
                 </>
               ) : (

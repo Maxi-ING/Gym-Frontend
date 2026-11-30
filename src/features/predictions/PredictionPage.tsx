@@ -118,7 +118,8 @@ export default function PredictionPage() {
         <div>
           <h1>Análisis y predicción</h1>
           <p>
-            Elige un ejercicio, revisa tu historial y comprueba si permite estimar cargas futuras.
+            Elige un ejercicio, revisa tu historial y comprueba si permite estimar la carga de la
+            semana siguiente.
           </p>
         </div>
         <span className="tag">
@@ -259,8 +260,8 @@ export default function PredictionPage() {
               <LoadingState />
             ) : !result ? (
               <EmptyState title="Tus datos tienen una historia">
-                Elige un ejercicio y revisa las semanas disponibles. Verás tu historial; la línea
-                futura aparecerá únicamente si el modelo puede estimarla.
+                Elige un ejercicio y revisa las semanas disponibles. Verás tu historial y, si los
+                datos lo permiten, un punto de estimación.
               </EmptyState>
             ) : (
               <>
@@ -284,12 +285,12 @@ export default function PredictionPage() {
                 </div>
                 <p className="analysis-result-summary" role="status">
                   {result.estado === 'estimado'
-                    ? 'La línea continua muestra lo registrado; la discontinua estima cargas futuras. La línea de la meta es solo una referencia.'
+                    ? 'El gráfico distingue el historial, la estimación semanal y la meta seleccionada.'
                     : result.estado === 'historial_insuficiente'
                       ? `Faltan ${Math.max(0, 4 - result.semanas_observadas)} semanas comparables para intentar una predicción. Tu historial se conserva.`
                       : result.estado === 'meta_alcanzada'
-                        ? 'Tu historial ya alcanza esta meta. Se muestra el logro registrado sin estimar una fecha futura.'
-                        : 'El historial no permite una proyección con suficiente fiabilidad. Debajo encontrarás el motivo y los siguientes pasos.'}
+                        ? 'Tu historial ya alcanza la carga de esta meta.'
+                        : 'El historial no permite una proyección con suficiente fiabilidad. Debajo encontrarás el motivo.'}
                 </p>
                 {result.historial.length > 0 && (
                   <>
@@ -329,21 +330,11 @@ export default function PredictionPage() {
                         </strong>
                       </div>
                       <div className="prediction-stat">
-                        Siguiente estimación
+                        Estimación semanal
                         <strong>
                           {result.siguiente_carga_kg !== null
                             ? `${number(result.siguiente_carga_kg, 1)} kg`
                             : '—'}
-                        </strong>
-                      </div>
-                      <div className="prediction-stat">
-                        Tiempo hasta la meta
-                        <strong>
-                          {result.semanas_hasta_meta !== null
-                            ? `${number(result.semanas_hasta_meta, 1)} sem.`
-                            : goal
-                              ? 'No estimable'
-                              : 'Sin meta'}
                         </strong>
                       </div>
                     </div>
@@ -358,14 +349,16 @@ export default function PredictionPage() {
               <div className="advice-copy">
                 <p>{advice.parrafos[0]}</p>
               </div>
-              <details className="analysis-advice-details">
-                <summary>Ver explicación y siguientes pasos</summary>
-                <div className="advice-copy">
-                  {advice.parrafos.slice(1).map((p, i) => (
-                    <p key={i}>{p}</p>
-                  ))}
-                </div>
-              </details>
+              {advice.parrafos.length > 1 && (
+                <details className="analysis-advice-details">
+                  <summary>Ver explicación y siguientes pasos</summary>
+                  <div className="advice-copy">
+                    {advice.parrafos.slice(1).map((p, i) => (
+                      <p key={i}>{p}</p>
+                    ))}
+                  </div>
+                </details>
+              )}
               <span className="tag">Mensajes mediante reglas</span>
             </section>
           )}
@@ -447,24 +440,13 @@ export default function PredictionPage() {
             <summary>Cómo interpretar el análisis</summary>
             <div className="advice-copy">
               <p>
-                El modelo utiliza la carga máxima semanal del mismo ejercicio con las mismas
-                repeticiones. La línea continua muestra los registros y la línea discontinua
-                representa una estimación. Las semanas sin registros mantienen su separación
-                temporal.
+                El modelo compara la carga máxima semanal del mismo ejercicio con las mismas
+                repeticiones. Si el historial supera las comprobaciones, estima un punto para la
+                semana siguiente al último registro comparable.
               </p>
               <p>
-                Si hay historial suficiente y una tendencia positiva, puede estimarse el tiempo para
-                una meta. Si faltan datos, la meta se alcanzó o la tendencia no es positiva, la
-                plataforma explica ese estado sin prometer una fecha de logro. También rechaza
-                ajustes con demasiado error, intervalos mayores de cuatro semanas sin registros
-                comparables, datos sin actualizar por más de cuatro semanas, plazos mayores de doce
-                semanas o proyecciones fuera de 0–600 kg. Son criterios operativos del proyecto, no
-                límites médicos.
-              </p>
-              <p>
-                La carga siguiente es un valor de la proyección; no indica cuánto debes levantar. El
-                resultado no sustituye la evaluación del entrenador ni conoce la técnica, el
-                descanso o toda la planificación.
+                La meta se compara con las cargas observadas. Solo el historial comparable y sus
+                comprobaciones determinan si se muestra una estimación semanal.
               </p>
             </div>
           </details>

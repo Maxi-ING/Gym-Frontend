@@ -20,5 +20,6 @@ export function goalReference(history: Point[], target?: number) {
     target,
     percentage: Math.max(0, Math.min(100, (current / target) * 100)),
     remaining: Math.max(0, target - current),
+    achieved: history.some((point) => point.carga_kg >= target),
   };
 }
