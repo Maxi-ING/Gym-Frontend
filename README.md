@@ -10,8 +10,8 @@ Abre la [aplicación publicada](https://gym-frontend-beta-eight.vercel.app/) y e
 
 | Usuario    | Correo electrónico                  | Rol           | Contraseña               |
 | ---------- | ----------------------------------- | ------------- | ------------------------ |
-| Alexander  | `expo-fit-20261201-278f@example.com` | Socio         | Archivo privado del equipo |
-| Maximo     | `expo-maximo-6ad770@example.com`      | Administrador | Archivo privado del equipo |
+| Alexander  | `alexander@example.com` | Socio         | Archivo privado del equipo |
+| Maximo     | `maximo@example.com`      | Administrador | Archivo privado del equipo |
 
 Alexander tiene ocho semanas de entrenamientos y metas de ejemplo. Maximo puede consultar su ficha e historial desde **Usuarios**.
 
