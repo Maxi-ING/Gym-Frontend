@@ -10,8 +10,9 @@ Abre la [aplicación publicada](https://gym-frontend-beta-eight.vercel.app/) y s
 
 | Usuario   | Correo electrónico                   | Rol           | Contraseña                 | Módulos con acceso                                                               |
 | --------- | ------------------------------------ | ------------- | -------------------------- | -------------------------------------------------------------------------------- |
-| Alexander | `expo-fit-20261201-278f@example.com` | Socio         | Archivo privado del equipo | Inicio y progreso, Entrenamiento, Análisis y metas, Perfil y Configuración       |
-| Maximo    | `expo-maximo-6ad770@example.com`     | Administrador | Archivo privado del equipo | Resumen, Usuarios, Gestión de entrenamientos, Ejercicios, Perfil y Configuración |
+| Alexander | `expo-fit-20261201-278f@example.com` | Socio         | Contraseña: LagoSolFlora270028123
+| Inicio y progreso, Entrenamiento, Análisis y metas, Perfil y Configuración       |
+| Maximo    | `expo-maximo-6ad770@example.com`     | Administrador | nK6OzsSW0kprBKvYZzf98cmOe_sAa! | Resumen, Usuarios, Gestión de entrenamientos, Ejercicios, Perfil y Configuración |
 
 Alexander tiene un perfil completo, entrenamientos de ocho semanas y metas de ejemplo. Maximo puede consultar su ficha y su historial desde **Usuarios**. Las contraseñas se entregan al equipo en privado.
 
