@@ -6,17 +6,16 @@ Aplicación web en **React, TypeScript, Vite y Chart.js**. Los socios registran 
 
 ## Acceso de prueba
 
-Abre la [aplicación publicada](https://gym-frontend-beta-eight.vercel.app/) y selecciona **Iniciar sesión**. Estas cuentas de exposición usan la API de producción y guardan los datos en PostgreSQL.
+Abre la [aplicación publicada](https://gym-frontend-beta-eight.vercel.app/) y elige **Iniciar sesión**.
 
-| Usuario   | Correo electrónico                   | Rol           | Contraseña                 | Módulos con acceso                                                               |
-| --------- | ------------------------------------ | ------------- | -------------------------- | -------------------------------------------------------------------------------- |
-| Alexander | `expo-fit-20261201-278f@example.com` | Socio         | Contraseña: LagoSolFlora270028123
-| Inicio y progreso, Entrenamiento, Análisis y metas, Perfil y Configuración       |
-| Maximo    | `expo-maximo-6ad770@example.com`     | Administrador | nK6OzsSW0kprBKvYZzf98cmOe_sAa! | Resumen, Usuarios, Gestión de entrenamientos, Ejercicios, Perfil y Configuración |
+| Usuario    | Correo electrónico                  | Rol           | Contraseña               |
+| ---------- | ----------------------------------- | ------------- | ------------------------ |
+| Alexander  | `expo-fit-20261201-278f@example.com` | Socio         | Archivo privado del equipo |
+| Maximo     | `expo-maximo-6ad770@example.com`      | Administrador | Archivo privado del equipo |
 
-Alexander tiene un perfil completo, entrenamientos de ocho semanas y metas de ejemplo. Maximo puede consultar su ficha y su historial desde **Usuarios**. Las contraseñas se entregan al equipo en privado.
+Alexander tiene ocho semanas de entrenamientos y metas de ejemplo. Maximo puede consultar su ficha e historial desde **Usuarios**.
 
-**Explorar demo** y **Explorar demo de administrador** abren modos separados con datos ficticios que se reinician al recargar.
+Para probar en tu propia instalación, crea una cuenta de socio desde el registro y una de administrador con el comando `create-admin` del [README del backend](https://github.com/Maxi-ING/GymAI-Backend#ejecutar-localmente). Puedes usar `Socio123` y `Admin123` en esas cuentas locales. En la aplicación publicada, usa las claves del equipo.
 
 ## Ejecutar localmente
 
