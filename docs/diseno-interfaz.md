@@ -12,7 +12,7 @@ La elección del usuario determina la dirección. Taste se aplica al acceso y a 
 
 ## Alcance predictivo
 
-El contrato incorpora campos opcionales para repeticiones, versión del modelo y validación temporal. El backend compara el mismo ejercicio con las mismas repeticiones y puede responder `no_estimable`; la interfaz conserva el historial y oculta proyección y plazo en ese caso. Los análisis antiguos siguen visibles y se identifican como anteriores. La barra de meta compara la última carga con el objetivo; no representa un recorrido desde un punto inicial.
+El contrato incorpora campos opcionales para repeticiones, versión del modelo y validación temporal. El backend compara el mismo ejercicio con las mismas repeticiones y puede responder `no_estimable`; la interfaz conserva el historial y oculta el punto estimado en ese caso. Los análisis antiguos siguen visibles y se identifican como anteriores. El gráfico distingue el único punto estimado de las cargas registradas. La barra compara la última carga con la meta y el mensaje de logro se basa en todas las cargas observadas del historial comparable.
 
 ## Narrativa
 

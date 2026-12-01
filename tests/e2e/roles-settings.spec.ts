@@ -241,7 +241,7 @@ test('revisa el encuadre y las vistas en móvil y escritorio', async ({ page }, 
   await page.getByLabel('Ejercicio para analizar').selectOption('1');
   await page.getByRole('button', { name: 'Ver ejemplo de predicción', exact: true }).click();
   await expect(
-    page.getByRole('heading', { name: 'Tu historial muestra una dirección favorable' }),
+    page.getByRole('heading', { name: 'Estimación para la semana siguiente' }),
   ).toBeVisible();
   await width(page);
   await settle(page);

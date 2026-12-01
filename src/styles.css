@@ -2796,9 +2796,10 @@ html[data-input='keyboard']::view-transition-new(page-content) {
   vertical-align: middle;
 }
 .legend .legend-projection::before {
-  border-top-style: dashed;
-  border-color: var(--chart-projection);
-  background: none;
+  width: 0;
+  border: 6px solid transparent;
+  border-top: 0;
+  border-bottom-color: var(--chart-projection);
 }
 .legend .legend-goal::before {
   border-top: 2px dotted var(--muted);

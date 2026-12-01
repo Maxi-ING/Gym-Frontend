@@ -62,7 +62,7 @@ describe('Interpretación de predicciones', () => {
     semanas_observadas: 8,
     pendiente_kg_semana: 2,
     siguiente_carga_kg: 48,
-    semanas_hasta_meta: 2,
+    semanas_hasta_meta: null,
     historial: [],
     proyeccion: [],
   };
@@ -73,13 +73,12 @@ describe('Interpretación de predicciones', () => {
     'estimado',
   ] as const)('explica el estado %s', (estado) => {
     const advice = predictionAdvice({ ...base, estado });
-    expect(advice.parrafos).toHaveLength(3);
-    expect(advice.parrafos.join(' ').length).toBeGreaterThan(400);
+    expect(advice.titulo.length).toBeGreaterThan(0);
+    expect(advice.parrafos[0].length).toBeGreaterThan(0);
   });
-  it('distingue una meta distante y no inventa una fecha sin meta', () => {
-    expect(predictionAdvice({ ...base, semanas_hasta_meta: 20 }).titulo).toContain('tiempo');
-    expect(predictionAdvice({ ...base, semanas_hasta_meta: null }).parrafos[1]).toContain(
-      'sin asignar una fecha',
-    );
+  it('explica la estimación semanal aunque la respuesta tenga un plazo legado', () => {
+    const advice = predictionAdvice({ ...base, semanas_hasta_meta: 20 });
+    expect(advice.titulo).toBe('Estimación para la semana siguiente');
+    expect(advice.parrafos.join(' ')).not.toContain('20');
   });
 });

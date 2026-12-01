@@ -376,7 +376,7 @@ export async function demoRequest<T>(path: string, init: RequestInit): Promise<T
         {
           titulo: 'Consulta tu tendencia cuando tengas historial',
           mensaje:
-            'El análisis se ejecuta cuando lo solicitas. Revisa el ejercicio y la meta antes de interpretar la proyección; las semanas estimadas pueden cambiar cuando se incorporan nuevos registros.',
+            'El análisis se ejecuta cuando lo solicitas. La estimación semanal y el avance observado hacia una meta se muestran por separado.',
           origen: 'regla',
           accion: 'analisis',
         },
@@ -403,19 +403,15 @@ export async function demoRequest<T>(path: string, init: RequestInit): Promise<T
               'Ejemplo ilustrativo de ocho semanas: tendencia de 2 kg por semana. La estimación no indica qué carga debes levantar.',
             semanas_observadas: 8,
             repeticiones_analizadas: 8,
-            modelo_version: 'demo_lineal_comparable_v2',
+            modelo_version: 'demo_lineal_semanal_v3',
             error_mae_kg: 0,
             error_referencia_kg: 2,
             validaciones_temporales: 6,
             pendiente_kg_semana: 2,
             siguiente_carga_kg: 48,
-            semanas_hasta_meta: 2,
+            semanas_hasta_meta: null,
             historial: Array.from({ length: 8 }, (_, i) => ({ semana: i, carga_kg: 32 + i * 2 })),
-            proyeccion: [
-              { semana: 7, carga_kg: 46 },
-              { semana: 8, carga_kg: 48 },
-              { semana: 9, carga_kg: 50 },
-            ],
+            proyeccion: [{ semana: 8, carga_kg: 48 }],
           }
         : {
             estado: 'historial_insuficiente',
