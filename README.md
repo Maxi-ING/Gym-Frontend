@@ -1,31 +1,12 @@
 # FitAnalytics AI · Frontend
 
-Aplicación web para registrar entrenamientos y entender el progreso mediante gráficos, indicadores y estimaciones de carga. Desarrollada con **React, TypeScript, Vite y Chart.js**, con vistas para usuarios y administradores.
+Aplicación web en **React, TypeScript, Vite y Chart.js**. Los socios registran entrenamientos, revisan su progreso y consultan una estimación de carga para la semana siguiente. Los administradores gestionan cuentas y ejercicios.
 
-**[Ver aplicación](https://gym-frontend-beta-eight.vercel.app/)** · [Backend](https://github.com/Maxi-ING/GymAI-Backend) · [Swagger](https://gym-ai-backend-2ne5.onrender.com/docs)
-
-Desde el acceso puedes elegir **Explorar demo** o **Explorar demo de administrador** para conocer ambos roles sin crear una cuenta.
-
-## Funciones principales
-
-- Registro, inicio de sesión, perfil y seguimiento de peso e IMC.
-- Sesiones con varios ejercicios, series, repeticiones y cargas; historial agrupado con detalle.
-- Panel con evolución, rendimiento por ejercicio, calendario de entrenamientos y metas.
-- Análisis por ejercicio y repeticiones comparables, con proyección y mensajes que explican el resultado o la falta de datos fiables.
-- Administración de usuarios, catálogo, sesiones y metas.
-- Diseño adaptable a móvil, temas claro y oscuro, navegación plegable y animaciones configurables que respetan la preferencia de movimiento reducido.
-
-## Integración y diseño
-
-El código se organiza por funcionalidades en `src/features/`, con componentes reutilizables, contratos TypeScript y un cliente HTTP compartido. Los formularios validan los datos y muestran estados de carga, vacío y error. Los gráficos incluyen resúmenes y tablas de valores para facilitar su consulta.
-
-El frontend consume FastAPI en Render; el backend valida los permisos y guarda los datos en PostgreSQL alojado en Supabase. La regresión lineal se ejecuta en el backend bajo solicitud, con mensajes mediante reglas, sin IA generativa.
-
-La **demo utiliza datos ficticios en memoria**, se reinicia al recargar y muestra una predicción ilustrativa fija. El modo API utiliza cuentas y datos persistentes; no cambia automáticamente a la demo si el servidor falla.
+[Aplicación en Vercel](https://gym-frontend-beta-eight.vercel.app/) · [Backend](https://github.com/Maxi-ING/GymAI-Backend) · [Swagger](https://gym-ai-backend-2ne5.onrender.com/docs)
 
 ## Ejecutar localmente
 
-Requiere **Node.js 24**; el proyecto admite versiones desde 22.12.
+Usa **Node.js 24**. El proyecto admite versiones desde 22.12.
 
 ```bash
 git clone https://github.com/Maxi-ING/Gym-Frontend.git
@@ -33,19 +14,21 @@ cd Gym-Frontend
 npm ci
 ```
 
-Copia `.env.example` como `.env` y configura el backend:
+Copia [`.env.example`](.env.example) a `.env` y configura la única variable del frontend:
 
-```dotenv
-VITE_API_URL=http://localhost:8000
-```
+| Variable       | Local                   | Producción                                 |
+| -------------- | ----------------------- | ------------------------------------------ |
+| `VITE_API_URL` | `http://localhost:8000` | `https://gym-ai-backend-2ne5.onrender.com` |
+
+En **Vercel → Settings → Environment Variables** puedes consultar `VITE_API_URL`. Es la URL pública de FastAPI. Las credenciales se configuran en el [backend](https://github.com/Maxi-ING/GymAI-Backend#variables-de-entorno).
 
 ```bash
 npm run dev
 ```
 
-Abre [localhost:5173](http://localhost:5173). Puedes usar la demo sin iniciar el backend. `VITE_API_URL` es pública: no debe contener credenciales.
+Abre [localhost:5173](http://localhost:5173). **Iniciar sesión** usa la API y guarda los datos en PostgreSQL. **Explorar demo** y **Explorar demo de administrador** funcionan sin servidor, con datos ficticios que se reinician al recargar y una estimación de ejemplo.
 
-## Verificación
+## Verificación y documentación
 
 ```bash
 npm run format:check
@@ -55,12 +38,6 @@ npx playwright install chromium --only-shell
 npm run test:e2e
 ```
 
-GitHub Actions verifica formato, pruebas unitarias, compilación y recorridos de navegador en escritorio y móvil. La integración con la API y PostgreSQL reales se verifica también en el repositorio del backend.
+Vercel publica desde `main`. React consume FastAPI en Render y FastAPI persiste los datos en Supabase.
 
-## Documentación
-
-- [Convenciones y registro de una sesión](docs/convenciones.md).
-- [Contrato de la API](docs/api-contract.md).
-- [Diseño de interfaz y movimiento](docs/diseno-interfaz.md).
-
-Publicado en **Vercel** desde `main`. El trabajo se integra mediante ramas `feature/*` → `dev` → `main` y commits atómicos en español.
+[Contrato API](docs/api-contract.md) · [Convenciones y flujo de entrenamiento](docs/convenciones.md) · [Diseño de interfaz](docs/diseno-interfaz.md)
