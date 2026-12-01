@@ -4,6 +4,17 @@ Aplicación web en **React, TypeScript, Vite y Chart.js**. Los socios registran 
 
 [Aplicación en Vercel](https://gym-frontend-beta-eight.vercel.app/) · [Backend](https://github.com/Maxi-ING/GymAI-Backend) · [Swagger](https://gym-ai-backend-2ne5.onrender.com/docs)
 
+## Acceso de prueba
+
+Abre la [aplicación en Vercel](https://gym-frontend-beta-eight.vercel.app/) y elige una opción en la pantalla de inicio de sesión.
+
+| Rol             | Acceso de prueba                   | Módulos con acceso                                                                               |
+| --------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Socio / Usuario | **Explorar demo**                  | Panel de progreso, Entrenamiento, Análisis y metas, Perfil y Configuración                       |
+| Administrador   | **Explorar demo de administrador** | Panel de administración, Usuarios, Gestión de entrenamientos, Ejercicios, Perfil y Configuración |
+
+Las demos se abren sin correo ni contraseña. Usan datos de ejemplo que se reinician al recargar la página.
+
 ## Ejecutar localmente
 
 Usa **Node.js 24**. El proyecto admite versiones desde 22.12.
@@ -26,7 +37,7 @@ En **Vercel → Settings → Environment Variables** puedes consultar `VITE_API_
 npm run dev
 ```
 
-Abre [localhost:5173](http://localhost:5173). **Iniciar sesión** usa la API y guarda los datos en PostgreSQL. **Explorar demo** y **Explorar demo de administrador** funcionan sin servidor, con datos ficticios que se reinician al recargar y una estimación de ejemplo.
+Abre [localhost:5173](http://localhost:5173). **Iniciar sesión** usa la API y guarda los datos en PostgreSQL.
 
 ## Verificación y documentación
 
