@@ -8,10 +8,12 @@ Aplicación web en **React, TypeScript, Vite y Chart.js**. Los socios registran 
 
 Abre la [aplicación publicada](https://gym-frontend-beta-eight.vercel.app/) y elige **Iniciar sesión**.
 
-| Usuario    | Correo electrónico                  | Rol           | Contraseña               |
-| ---------- | ----------------------------------- | ------------- | ------------------------ |
-| Alexander  | `alexander@example.com` | Socio         | PerlaNorteMonte1470343123 |
-| Maximo     | `maximo@example.com`      | Administrador | Ke4uLyv3RMYaR1HNExqPrvTNv0ditQAa |
+| Usuario   | Correo                   | Rol           | Contraseña                |
+| --------- | ------------------------ | ------------- | ------------------------- |
+| Alexander | `alexander@example.com`  | Socio         | Archivo privado del equipo |
+| Maximo    | `maximo@example.com`     | Administrador | Archivo privado del equipo |
+
+**Para iniciar sesión como Maximo**, copia la contraseña completa del archivo privado, incluido el signo `!` al final. Evita agregar espacios al pegarla.
 
 Alexander tiene ocho semanas de entrenamientos y metas de ejemplo. Maximo puede consultar su ficha e historial desde **Usuarios**.
 
