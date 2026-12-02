@@ -112,12 +112,12 @@ export default function Layout() {
         aria-label={user?.rol === 'admin' ? 'Panel de administración' : 'Panel personal'}
       >
         <div className="sidebar-brand">
-          <NavLink to="/" className="brand" aria-label="FitAnalytics AI inicio" viewTransition>
+          <NavLink to="/" className="brand" aria-label="FitAnalytics inicio" viewTransition>
             <span className="brand-mark">
               <Icon name="training" size={22} />
             </span>
             <span className="brand-text">
-              fitanalytics<small>AI</small>
+              FitAnalytics
             </span>
           </NavLink>
           {mobile && (
@@ -245,7 +245,7 @@ export default function Layout() {
             </Suspense>
           </MotionSurface>
           <footer className="page-footer">
-            <span>FitAnalytics AI · PowerGym Lima</span>
+            <span>FitAnalytics · PowerGym Lima</span>
             <span>Entrena. Registra. Comprende.</span>
           </footer>
         </main>

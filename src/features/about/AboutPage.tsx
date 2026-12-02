@@ -28,11 +28,11 @@ export default function AboutPage() {
     <div ref={motion} className={user ? 'about-page' : 'public-about'}>
       {!user && (
         <header className="public-header">
-          <Link to="/" className="brand" aria-label="FitAnalytics AI inicio" viewTransition>
+          <Link to="/" className="brand" aria-label="FitAnalytics inicio" viewTransition>
             <span className="brand-mark">
               <Icon name="training" size={22} />
             </span>
-            fitanalytics<small>AI</small>
+            FitAnalytics
           </Link>
           <Link to="/" className="button button-secondary" viewTransition>
             Volver al acceso <Icon name="arrow" size={16} />
@@ -140,7 +140,7 @@ export default function AboutPage() {
       </div>
       {!user && (
         <footer className="public-footer">
-          <span>FitAnalytics AI · PowerGym Lima</span>
+          <span>FitAnalytics · PowerGym Lima</span>
           <span>Entrena. Registra. Comprende.</span>
         </footer>
       )}
