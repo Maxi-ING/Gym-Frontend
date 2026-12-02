@@ -60,7 +60,7 @@ export default function AuthPage() {
   }
   return (
     <main ref={motion} className="auth-shell">
-      <section className="auth-visual" aria-label="FitAnalytics AI">
+      <section className="auth-visual" aria-label="FitAnalytics">
         <img
           className="auth-photo"
           src="/images/weights.webp"
@@ -74,7 +74,7 @@ export default function AuthPage() {
             <span className="brand-mark">
               <Icon name="training" size={23} />
             </span>
-            fitanalytics<small>AI</small>
+            FitAnalytics
           </div>
           <Link to="/sobre" className="auth-about-link" viewTransition>
             Sobre nosotros <Icon name="arrow" size={16} />
