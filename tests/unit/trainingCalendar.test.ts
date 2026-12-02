@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { trainingCalendar, shiftMonth } from '../../src/features/dashboard/trainingCalendar';
+import { trainingCalendar, shiftMonth } from '../../src/features/dashboard/trainingCalendarUtils';
 
 describe('Calendario del entrenamiento', () => {
   it('cuenta varios registros de la misma fecha en una sola celda', () => {
