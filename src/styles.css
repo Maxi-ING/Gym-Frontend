@@ -1152,21 +1152,6 @@ tbody tr:last-child td {
 .auth-form-card .form-stack {
   gap: 14px;
 }
-.auth-divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--muted);
-  font-size: 9px;
-  margin: 18px 0;
-}
-.auth-divider::before,
-.auth-divider::after {
-  content: '';
-  height: 1px;
-  flex: 1;
-  background: var(--line);
-}
 .auth-note {
   text-align: center;
   font-size: 10px !important;
@@ -2306,9 +2291,6 @@ h3 {
   line-height: 1.5;
 }
 .auth-form-card .field label {
-  font-size: 13px;
-}
-.auth-divider {
   font-size: 13px;
 }
 .auth-note {
