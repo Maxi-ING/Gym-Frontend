@@ -116,9 +116,7 @@ export default function Layout() {
             <span className="brand-mark">
               <Icon name="training" size={22} />
             </span>
-            <span className="brand-text">
-              FitAnalytics
-            </span>
+            <span className="brand-text">FitAnalytics</span>
           </NavLink>
           {mobile && (
             <button
