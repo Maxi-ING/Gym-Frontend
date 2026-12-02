@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { startDemo } from './helpers/demo';
 test.beforeEach(async ({ page }) => {
   await page.route('https://fonts.googleapis.com/**', (route) => route.abort());
 });
@@ -11,8 +12,7 @@ async function navigate(page: Page, label: string) {
     .click();
 }
 async function demo(page: Page) {
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Explorar demo', exact: true }).click();
+  await startDemo(page);
   await expect(page.getByRole('heading', { name: 'Inicio, Alex.' })).toBeVisible();
 }
 test('la demo recorre entrenamiento, progreso y análisis sin usar la API', async ({ page }) => {

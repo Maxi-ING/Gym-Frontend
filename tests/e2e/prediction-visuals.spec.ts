@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { startDemo } from './helpers/demo';
 
 test('la demo distingue registros cambios y referencia de meta', async ({ page }, info) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Explorar demo', exact: true }).click();
+  await startDemo(page);
   await expect(page.getByRole('heading', { name: 'Inicio, Alex.' })).toBeVisible();
   const menu = page.getByRole('button', { name: 'Abrir menú', exact: true });
   if (await menu.isVisible()) await menu.click();
