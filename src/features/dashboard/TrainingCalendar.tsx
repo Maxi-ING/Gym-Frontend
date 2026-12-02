@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import type { TrainingSession } from '../../types';
 import { today, number } from '../../lib/format';
 import Icon from '../../components/Icon';
-import { trainingCalendar, shiftMonth } from './trainingCalendar';
+import { trainingCalendar, shiftMonth } from './trainingCalendarUtils';
 
 export default function TrainingCalendar({ sessions }: { sessions: TrainingSession[] }) {
   const asOf = today();

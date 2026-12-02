@@ -47,17 +47,6 @@ export default function AuthPage() {
       setBusy(false);
     }
   }
-  async function demo(rol: 'admin' | 'usuario' = 'usuario') {
-    setBusy(true);
-    setError('');
-    try {
-      await signIn('demo', true, rol);
-    } catch (e) {
-      setError(errorMessage(e));
-    } finally {
-      setBusy(false);
-    }
-  }
   return (
     <main ref={motion} className="auth-shell">
       <section className="auth-visual" aria-label="FitAnalytics">
@@ -181,32 +170,10 @@ export default function AuthPage() {
             </Button>
           </form>
           <ConnectionHint busy={busy} />
-          <div className="auth-divider">Prueba antes de empezar</div>
-          <Button
-            variant="secondary"
-            className="button-wide"
-            onClick={() => demo()}
-            disabled={busy}
-          >
-            Explorar demo
-            <Icon name="arrow" size={16} />
-          </Button>
-          <Button
-            variant="ghost"
-            className="button-wide"
-            onClick={() => demo('admin')}
-            disabled={busy}
-          >
-            Explorar demo de administrador
-          </Button>
           <Link className="auth-mobile-about link" to="/sobre" viewTransition>
             Conoce PowerGym Lima →
           </Link>
-          <p className="auth-note">
-            Demo con datos de ejemplo. No requiere una cuenta.
-            <br />
-            La aplicación está orientada a personas mayores de 18 años.
-          </p>
+          <p className="auth-note">La aplicación está orientada a personas mayores de 18 años.</p>
         </div>
       </section>
     </main>

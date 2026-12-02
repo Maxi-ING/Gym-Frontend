@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { startDemo } from './helpers/demo';
 test.beforeEach(async ({ page }) => {
   await page.route('https://fonts.googleapis.com/**', (r) => r.abort());
 });
@@ -20,13 +21,7 @@ async function settle(page: Page) {
   );
 }
 async function enter(page: Page, admin = false) {
-  await page.goto('/');
-  await page
-    .getByRole('button', {
-      name: admin ? 'Explorar demo de administrador' : 'Explorar demo',
-      exact: true,
-    })
-    .click();
+  await startDemo(page, admin ? 'admin' : 'usuario');
   await expect(
     page.getByRole('heading', { name: admin ? 'Resumen del gimnasio' : 'Inicio, Alex.' }),
   ).toBeVisible();

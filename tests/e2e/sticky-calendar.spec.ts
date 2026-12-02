@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { startDemo } from './helpers/demo';
 async function navigate(page: Page, name: string) {
   const button = page.getByRole('button', { name: 'Abrir menú', exact: true });
   if (await button.isVisible()) await button.click();
@@ -19,13 +20,7 @@ test('la barra superior permanece visible en las vistas de usuario y administrad
   for (const admin of [false, true]) {
     await page.goto('/');
     await page.evaluate(() => sessionStorage.clear());
-    await page.reload();
-    await page
-      .getByRole('button', {
-        name: admin ? 'Explorar demo de administrador' : 'Explorar demo',
-        exact: true,
-      })
-      .click();
+    await startDemo(page, admin ? 'admin' : 'usuario');
     await expect(
       page.getByRole('heading', { name: admin ? 'Resumen del gimnasio' : 'Inicio, Alex.' }),
     ).toBeVisible();

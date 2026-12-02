@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { startDemo } from './helpers/demo';
 
 test('el filtro se abre con el primer clic durante la entrada del panel', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Explorar demo', exact: true }).click();
+  await startDemo(page);
   await expect(page.getByRole('heading', { name: 'Inicio, Alex.' })).toBeVisible();
   await page.getByText('Filtrar por ejercicio y fechas', { exact: true }).click();
   await expect(page.getByLabel('Ejercicio', { exact: true })).toBeVisible();
@@ -13,8 +13,7 @@ test('el filtro se abre con el primer clic durante la entrada del panel', async 
 test('los paneles entran con movimiento y el teclado lo cancela sin ocultar contenido', async ({
   page,
 }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Explorar demo', exact: true }).click();
+  await startDemo(page);
   await expect(page.getByRole('heading', { name: 'Inicio, Alex.' })).toBeVisible();
   await page.waitForFunction(() =>
     Array.from(document.querySelectorAll('.panel')).some(
@@ -45,8 +44,7 @@ test('la preferencia del dispositivo mantiene la experiencia estática aunque la
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Explorar demo', exact: true }).click();
+  await startDemo(page);
   await expect(page.getByRole('heading', { name: 'Inicio, Alex.' })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'reduced');
   const menu = page.getByRole('button', { name: 'Abrir menú', exact: true });
