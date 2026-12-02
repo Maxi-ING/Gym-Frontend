@@ -123,12 +123,10 @@ test('una meta fija las repeticiones y un resultado no estimable conserva solo o
   await expect(page.getByLabel('Repeticiones comparadas')).toHaveValue('6');
   await expect(page.getByLabel('Repeticiones comparadas')).toBeDisabled();
   await page.getByRole('button', { name: 'Analizar mi progreso', exact: true }).click();
-  await expect(
-    page.getByRole('heading', { name: 'No estimable con suficiente fiabilidad' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Los datos no permiten estimar' })).toBeVisible();
   await expect(page.getByRole('img', { name: /Historial de/ })).toBeVisible();
   await expect(page.locator('.legend-projection')).toHaveCount(0);
-  await expect(page.getByText('Siguiente estimación', { exact: true })).toHaveCount(0);
+  await expect(page.getByText('Estimación semanal', { exact: true })).toHaveCount(0);
   expect(captured).toEqual([{ ejercicio_id: 1, meta_id: 7, repeticiones: 6 }]);
 });
 

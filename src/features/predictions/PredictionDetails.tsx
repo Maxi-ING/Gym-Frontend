@@ -168,9 +168,9 @@ export default function PredictionDetails({
               {number(reference.percentage, 1)} % de la carga objetivo
             </p>
             <figcaption className="chart-summary">
-              {reference.remaining > 0
-                ? `Faltan ${number(reference.remaining, 1)} kg respecto a la última carga registrada.`
-                : 'La última carga registrada alcanza esta referencia.'}{' '}
+              {reference.achieved
+                ? 'El historial comparable ya registra una carga igual o mayor que la meta.'
+                : `Faltan ${number(reference.remaining, 1)} kg respecto a la última carga registrada.`}{' '}
               Esta barra compara cargas; no mide el recorrido desde tu punto inicial.
             </figcaption>
           </figure>

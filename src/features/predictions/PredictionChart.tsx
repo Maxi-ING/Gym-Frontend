@@ -13,6 +13,11 @@ export default function PredictionChart({
   target?: number;
 }) {
   const { dark, reducedMotion } = usePreferences();
+  const nextWeek = (result.historial.at(-1)?.semana ?? -1) + 1;
+  const estimate =
+    result.estado === 'estimado'
+      ? result.proyeccion.find((point) => point.semana === nextWeek)
+      : undefined;
   const config = useMemo<ChartConfiguration<'line'>>(
     () => ({
       type: 'line',
@@ -28,17 +33,13 @@ export default function PredictionChart({
             tension: 0,
           },
           {
-            label: 'Predicción futura',
-            data:
-              result.estado === 'estimado'
-                ? result.proyeccion.map((p) => ({ x: p.semana, y: p.carga_kg }))
-                : [],
+            label: 'Estimación semanal',
+            data: estimate ? [{ x: estimate.semana, y: estimate.carga_kg }] : [],
             borderColor: dark ? '#8c8c88' : '#73736e',
             backgroundColor: dark ? '#8c8c88' : '#73736e',
-            borderDash: [5, 5],
-            borderWidth: 2,
-            pointRadius: 4,
-            tension: 0,
+            pointStyle: 'triangle',
+            pointRadius: 7,
+            showLine: false,
           },
           ...(target != null
             ? [
@@ -47,13 +48,7 @@ export default function PredictionChart({
                   data: [
                     { x: result.historial[0]?.semana ?? 0, y: target },
                     {
-                      x: Math.max(
-                        1,
-                        result.historial.at(-1)?.semana ?? 0,
-                        ...(result.estado === 'estimado'
-                          ? result.proyeccion.map((p) => p.semana)
-                          : []),
-                      ),
+                      x: Math.max(1, result.historial.at(-1)?.semana ?? 0, estimate?.semana ?? 0),
                       y: target,
                     },
                   ],
@@ -114,34 +109,30 @@ export default function PredictionChart({
         },
       },
     }),
-    [result, target, dark, reducedMotion],
+    [result, target, estimate, dark, reducedMotion],
   );
   const ref = useChart(config);
   return (
     <figure style={{ margin: 0 }}>
       <div className="legend">
         <span className="legend-actual">Carga registrada</span>
-        {result.estado === 'estimado' && result.proyeccion.length > 0 && (
-          <span className="legend-projection">Predicción futura</span>
-        )}
+        {estimate && <span className="legend-projection">Estimación semanal</span>}
         {target != null && <span className="legend-goal">Meta (referencia)</span>}
       </div>
       <div className="chart-container" style={{ marginTop: 20 }}>
         <canvas
           ref={ref}
           role="img"
-          aria-label={`Historial de ${result.semanas_observadas} semanas${result.estado === 'estimado' ? ' y predicción futura de carga' : ' sin predicción futura'}`}
+          aria-label={`Historial de ${result.semanas_observadas} semanas${estimate ? ' y estimación semanal de carga' : ' sin predicción futura'}`}
         />
       </div>
       <figcaption className="chart-summary">
         <span className="chart-key-explanation">
           Continua: registros reales.{' '}
-          {result.estado === 'estimado' && 'Discontinua: estimación futura. '}
+          {estimate && 'Triángulo: estimación para la semana siguiente al último registro. '}
           {target != null && 'Punteada horizontal: tu meta, no una predicción.'}
         </span>
         Las semanas sin registros conservan su separación temporal.
-        {result.estado === 'estimado' &&
-          ' La línea discontinua es una estimación del historial, no una indicación de cuánto levantar.'}
       </figcaption>
       <details className="chart-values">
         <summary>Ver valores del análisis</summary>
@@ -162,13 +153,13 @@ export default function PredictionChart({
                   <td>Registrada</td>
                 </tr>
               ))}
-              {result.proyeccion.map((p, i) => (
-                <tr key={`p-${i}`}>
-                  <td>{p.semana + 1}</td>
-                  <td>{number(p.carga_kg, 1)}</td>
+              {estimate && (
+                <tr>
+                  <td>{estimate.semana + 1}</td>
+                  <td>{number(estimate.carga_kg, 1)}</td>
                   <td>Estimación</td>
                 </tr>
-              ))}
+              )}
             </tbody>
           </table>
         </div>

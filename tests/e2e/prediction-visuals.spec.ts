@@ -20,6 +20,12 @@ test('la demo distingue registros cambios y referencia de meta', async ({ page }
     page.getByRole('progressbar', { name: 'Última carga respecto a la meta' }),
   ).toHaveAttribute('value', '92');
   await expect(page.getByText('92 % de la carga objetivo')).toBeVisible();
+  await page.getByText('Ver valores del análisis', { exact: true }).click();
+  const estimates = page.getByRole('row').filter({ hasText: 'Estimación' });
+  await expect(estimates).toHaveCount(1);
+  await expect(estimates.first().getByRole('cell')).toHaveText(['9', '48', 'Estimación']);
+  await page.getByText('Ver valores del análisis', { exact: true }).click();
+
   await expect(page.getByText('Mensajes mediante reglas', { exact: true })).toBeVisible();
   await page.waitForFunction(() =>
     document.getAnimations().every((a) => a.playState !== 'running'),

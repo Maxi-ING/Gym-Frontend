@@ -358,12 +358,6 @@ input[type='checkbox'] {
   font-size: 22px;
   box-shadow: none;
 }
-.brand small {
-  font-size: 9px;
-  color: #d0d0c9;
-  letter-spacing: 1px;
-  margin-left: 4px;
-}
 .app-shell {
   min-height: 100dvh;
   display: grid;
@@ -2327,9 +2321,6 @@ h3 {
   background: var(--primary);
   color: var(--on-primary);
 }
-.public-header .brand small {
-  color: var(--muted);
-}
 .about-content {
   max-width: 1240px;
   margin: auto;
@@ -2778,9 +2769,10 @@ html[data-input='keyboard']::view-transition-new(page-content) {
   vertical-align: middle;
 }
 .legend .legend-projection::before {
-  border-top-style: dashed;
-  border-color: var(--chart-projection);
-  background: none;
+  width: 0;
+  border: 6px solid transparent;
+  border-top: 0;
+  border-bottom-color: var(--chart-projection);
 }
 .legend .legend-goal::before {
   border-top: 2px dotted var(--muted);
